@@ -8,7 +8,7 @@ const ko: DownloadDictionary = {
     description:
       "macOS · Windows · Linux 용 Yggdrasil for Git 설치 파일을 받고, 서명하지 않은 앱을 처음 여는 방법을 확인하세요.",
   },
-  intro: { eyebrow: `v${APP_VERSION}`, title: "무료 다운로드" },
+  intro: { version: `v${APP_VERSION}`, title: "무료 다운로드" },
   detect: {
     pending: "이 컴퓨터에 맞는 파일을 찾는 중…",
     "mac-arm64": "이 컴퓨터: macOS · Apple Silicon",
@@ -50,7 +50,6 @@ const ko: DownloadDictionary = {
     {
       id: "mac",
       title: "macOS — 15 Sequoia 이상 기준",
-      shape: "circle",
       steps: [
         {
           title: "Applications 로 옮기기",
@@ -77,7 +76,6 @@ const ko: DownloadDictionary = {
     {
       id: "windows",
       title: "Windows 10 · 11",
-      shape: "square",
       steps: [
         {
           title: "설치 프로그램 실행",

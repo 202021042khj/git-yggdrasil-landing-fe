@@ -1,18 +1,12 @@
-/* 터미널 명령 한 줄 + 복사 버튼 */
+/* 터미널 명령 한 줄 + 복사 버튼 (v2: mono, 8px 둥근 잉크 상자) */
 .chip {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 12px 16px;
-  color: var(--text-on-ink);
-}
-/* 종이 바탕 위: 잉크 상자 */
-.ink {
+  border-radius: 8px;
   background: var(--bg-ink);
-}
-/* 잉크 띠 위: 선 상자 */
-.line {
-  border: 3px solid color-mix(in srgb, var(--text-on-ink) 50%, transparent);
+  padding: 12px 12px 12px 16px;
+  color: var(--text-on-ink);
 }
 
 .command {
@@ -34,18 +28,18 @@
 
 .copy {
   flex-shrink: 0;
-  border: 1px solid color-mix(in srgb, var(--text-on-ink) 50%, transparent);
-  padding-inline: 8px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--text-on-ink) 30%, transparent);
+  padding: 2px 10px;
+  font-family: var(--family-sans);
   font-size: var(--type-label-m);
   line-height: var(--type-label-m-line);
-  letter-spacing: var(--type-label-m-tracking);
-  font-weight: 500;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 .copy:hover {
-  background: var(--text-on-ink);
-  color: var(--bg-ink);
+  background: color-mix(in srgb, var(--text-on-ink) 12%, transparent);
 }
 .copy:focus-visible {
-  outline: 3px solid var(--text-brand);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }

@@ -9,11 +9,8 @@ interface LogoLockupProps {
 
 const LogoLockup = ({ size = "md", className }: LogoLockupProps) => (
   <span className={cn(styles.lockup, size === "sm" && styles.sm, className)}>
-    <LogoMark size={size === "md" ? 40 : 32} />
-    <span className={styles.words}>
-      <span className={styles.name}>Yggdrasil</span>
-      <span className={styles.tag}>FOR GIT</span>
-    </span>
+    <LogoMark size={size === "md" ? 36 : 30} />
+    <span className={styles.name}>Yggdrasil</span>
   </span>
 );
 

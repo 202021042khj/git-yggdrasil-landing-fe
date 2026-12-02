@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import Collapse from "@/components/common/Collapse";
 import SectionHead from "@/components/common/SectionHead";
-import Shape from "@/components/common/Shape";
 import type { HomeDictionary } from "../../types";
 import { cn } from "@/lib/utils";
 import section from "@/styles/section.module.css";
@@ -20,7 +19,7 @@ interface NewsFeedSectionProps {
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 const SeeAll = ({ label, href }: { label: string; href: string }) => (
-  <a href={href} {...external} className={cn(text.label, styles.seeAll)}>
+  <a href={href} {...external} className={styles.seeAll}>
     {label}
   </a>
 );
@@ -36,7 +35,7 @@ const Empty = ({ message, link, href }: { message: string; link: string; href: s
 
 const ColumnHead = ({ title, children }: { title: string; children: ReactNode }) => (
   <div className={styles.columnHead}>
-    <h3 className={cn(text.headingM, styles.columnTitle)}>{title}</h3>
+    <h3 className={styles.columnTitle}>{title}</h3>
     {children}
   </div>
 );
@@ -45,7 +44,7 @@ const NewsFeedSection = ({ t, idPrefix = "", openChange, toggleChange }: NewsFee
   <section
     id={`${idPrefix}news`}
     aria-labelledby={`${idPrefix}news-title`}
-    className={cn(section.section, section.divided, section.surface)}
+    className={cn(section.section, section.divided, section.page)}
   >
     <div className={section.inner}>
       <SectionHead headingId={`${idPrefix}news-title`} {...t.newsHead} />
@@ -61,7 +60,7 @@ const NewsFeedSection = ({ t, idPrefix = "", openChange, toggleChange }: NewsFee
             {t.releaseNotes.map((note) => (
               <li key={note.version} className={styles.item}>
                 <a href={note.url} {...external} className={cn(styles.row, styles.release)}>
-                  <span className={cn(text.label, styles.version)}>{note.version}</span>
+                  <span className={cn(text.code, styles.version)}>{note.version}</span>
                   <span className={cn(text.bodyM, styles.rowTitle)}>{note.title ?? t.releaseDefault}</span>
                   <time className={cn(text.code, styles.date)}>{note.date}</time>
                 </a>
@@ -89,7 +88,6 @@ const NewsFeedSection = ({ t, idPrefix = "", openChange, toggleChange }: NewsFee
                     onClick={() => toggleChange(entry.hash)}
                     className={cn(styles.row, styles.change)}
                   >
-                    <Shape kind="circle" size={12} tone={entry.tone} />
                     <code className={cn(text.code, styles.hash)}>{entry.hash}</code>
                     <span className={cn(text.bodyM, styles.rowTitle)}>{entry.title}</span>
                     <time className={cn(text.code, styles.date)}>{entry.date}</time>

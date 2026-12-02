@@ -1,20 +1,37 @@
-/* 데스크톱 상단바 (높이 = --header-h 95px, 3px 선 포함) */
+/* 데스크톱 상단바 (높이 = --header-h 73px, 1px 선 포함) */
 .header {
   position: sticky;
   top: 0;
   z-index: 20;
   width: 100%;
-  border-bottom: 3px solid var(--border-strong);
-  background: var(--bg-page);
+  border-bottom: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+  backdrop-filter: blur(12px);
+  transition:
+    background-color var(--motion-enter) var(--motion-ease-out),
+    border-color var(--motion-enter) var(--motion-ease-out),
+    backdrop-filter var(--motion-enter) var(--motion-ease-out);
+}
+/* 홈 맨 위 (히어로 위): 바탕 · 선을 지운다. 선 두께는 남겨 높이가 변하지 않게 */
+.transparent {
+  border-bottom-color: transparent;
+  background: transparent;
+  backdrop-filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: none;
+  }
 }
 
 .bar {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 40px;
+  height: 72px;
   max-width: 1440px;
   margin-inline: auto;
-  padding: 16px 40px;
+  padding-inline: 40px;
 }
 @media (min-width: 1024px) {
   .bar {
@@ -24,18 +41,19 @@
 
 .nav {
   display: flex;
-  gap: 32px;
+  gap: 28px;
 }
 
+/* 메뉴: 문장형 15 / 500 */
 .navLink {
   display: inline-block;
   white-space: nowrap;
-  color: var(--text-primary);
-  text-underline-offset: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-secondary);
 }
 .navLink:hover {
-  color: var(--text-brand);
-  text-decoration-line: underline;
+  color: var(--text-primary);
 }
 
 .spacer {

@@ -1,52 +1,70 @@
-/* 확인 목록 4줄: 초록 네모 + 제목(400px) | 설명 */
+/* 설치 전 확인 4칸: 모바일 1열, 태블릿부터 2 × 2. 칸마다 위 1px 선 */
 .list {
-  border-top: 3px solid var(--border-strong);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 48px;
 }
 
 .item {
   display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  border-top: 1px solid var(--border-subtle);
+  padding-block: 28px;
+}
+
+.check {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+}
+.checkBg {
+  fill: var(--brand-field);
+}
+.checkMark {
+  fill: none;
+  stroke: var(--text-brand);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.copy {
+  display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 8px;
-  border-bottom: 1px solid var(--border-subtle);
-  padding-block: 24px;
-}
-
-.head {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.mark {
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  background: var(--bg-brand);
+  min-width: 0;
+  /* 제목 첫 줄을 원 가운데에 맞춘다 */
+  padding-top: 2px;
 }
 
 .title {
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
   color: var(--text-primary);
 }
 
-/* 모바일은 네모 폭(20 + 16)만큼 들여 제목과 줄을 맞춘다 */
 .description {
-  flex: 1;
-  padding-left: 36px;
+  font-size: 16px;
+  line-height: 1.7;
   color: var(--text-secondary);
 }
 
 @media (min-width: 768px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+  }
   .item {
-    flex-direction: row;
-    align-items: center;
-    gap: 32px;
+    padding-block: 32px 16px;
   }
-  .head {
-    flex-shrink: 0;
-    width: 400px;
-  }
-  .description {
-    padding-left: 0;
+}
+@media (min-width: 1024px) {
+  .list {
+    column-gap: 80px;
   }
 }

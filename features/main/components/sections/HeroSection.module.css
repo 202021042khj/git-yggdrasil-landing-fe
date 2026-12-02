@@ -1,104 +1,127 @@
-/* 히어로: 왼쪽 제목 · 버튼, 오른쪽 연필 나무, 아래 시연 영상 */
+/* 히어로: 등고선 배경 위에 가운데 제목 · 알약 버튼 · 시연 영상. 상단바가 위에 겹친다 */
 .hero {
   width: 100%;
   background: var(--bg-page);
+  /* 고정 스크롤 진행값 (hooks/useHeroPin 이 갱신). 0 = 첫 화면 */
+  --hero-text: 0;
+  --hero-reveal: 0;
 }
-
+/* 등고선 · 내용을 담는 무대. 고정이 아닐 때는 히어로 전체 */
 .stage {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* 스포트라이트 중심 (hooks/useHeroSpotlight 가 갱신). 첫 그림에서는 화면 밖 */
+  --mx: -9999px;
+  --my: -9999px;
+}
+/* 데스크톱: 히어로를 상단바(sticky, 반투명) 뒤로 끌어올려 등고선이 상단바 아래까지 깔리게 한다 */
+@media (min-width: 768px) {
+  .hero {
+    margin-top: calc(-1 * var(--header-h));
+    padding-top: var(--header-h);
+  }
 }
 
+/* ---------- 등고선 (장식) ---------- */
+.contours {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 같은 SVG 를 가면으로 쓰고 색을 칠한다: 회색은 --contour, 스포트라이트는 --contour-glow */
+.lines {
+  position: absolute;
+  inset: 0;
+  background-color: var(--contour);
+  -webkit-mask: url("/media/contours.svg") center / cover no-repeat;
+  mask: url("/media/contours.svg") center / cover no-repeat;
+}
+.glow {
+  background-color: var(--contour-glow);
+}
+
+/* 포인터 주변만 보이는 원. 평소에는 숨기고 data-spot 이 붙으면 200ms 로 나타난다 */
+.spot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  -webkit-mask-image: radial-gradient(circle 240px at var(--mx) var(--my), #000 45%, transparent);
+  mask-image: radial-gradient(circle 240px at var(--mx) var(--my), #000 45%, transparent);
+}
+.stage[data-spot] .spot {
+  opacity: 1;
+}
+/* 터치 기기 · 움직임 줄이기: 회색 등고선만 */
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .spot {
+    display: none;
+  }
+}
+
+/* ---------- 내용 ---------- */
 .inner {
-  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 32px;
+  align-items: center;
   max-width: var(--content-max);
   margin-inline: auto;
-  padding: 48px 20px 64px;
+  padding: 56px 20px 64px;
+  text-align: center;
 }
 
-.text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 40px;
-  width: 100%;
-}
-
-.copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 32px;
-  width: 100%;
-}
-
-/* 글꼴은 text.title (섹션 제목과 같은 규칙). 화면의 첫 제목이라 크기만 한 단계 크게: 모바일 36 · 태블릿부터 72 */
+/* Pretendard 900, 데스크톱 104px · 자간 -4%. 모바일 36px 까지 화면 폭에 맞춰 줄어든다 */
 .title {
-  font-size: 36px;
-  line-height: 1.2;
+  max-width: 14ch;
+  font-size: clamp(36px, 7.2vw, 104px);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
   color: var(--text-primary);
-}
-@media (min-width: 768px) {
-  .title {
-    font-size: var(--type-display-l);
-    line-height: 1.15;
-    letter-spacing: var(--type-display-l-tracking);
-  }
+  text-wrap: balance;
 }
 
 .ctas {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-}
-
-.tree {
-  width: 100%;
-}
-
-.rise {
-  width: 100%;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
 }
 
 .window {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 12px;
   width: 100%;
+  max-width: 1120px;
+  margin-top: 48px;
 }
 
-.caption {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--family-code);
-  font-size: var(--type-code-m);
-  line-height: var(--type-code-m-line);
-  color: var(--text-secondary);
+/* 영상 틀: 16px 둥근 모서리 · 옅은 선 · 부드러운 그림자 (DemoVideo 기본 3px 선을 덮는다) */
+.window .frame {
+  width: 100%;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 24px 48px -16px rgb(0 0 0 / 0.16);
 }
+
 
 @media (min-width: 768px) {
   .inner {
-    gap: 48px;
-    padding: 96px 40px 128px;
+    padding: 112px 40px 128px;
   }
-  .text {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 48px;
+  .ctas {
+    margin-top: 40px;
   }
-  .copy {
-    /* 72px 제목이 두 줄에 들어가는 폭 */
-    max-width: 680px;
-    gap: 40px;
-  }
-  .tree {
-    flex: 1;
-    max-width: 680px;
+  .window {
+    margin-top: 72px;
   }
 }
 @media (min-width: 1024px) {
@@ -107,66 +130,61 @@
   }
 }
 
-/*
- * 고정 스크롤 (hooks/useHeroPin.ts, 데스크톱 · 움직임 줄이기 아님): 무대가 상단바 아래 붙은 채 800px 동안
- * 글이 사라지고(--hero-text 0 → 1) 영상 창이 가운데부터 넓어진다(--hero-reveal 0 → 1)
+/* ---------- 고정 스크롤 (데스크톱 · 마우스 · 움직임 줄이기 아님) ----------
+ * 쿼리는 constants HERO_PIN.query 와 같다. 배치는 CSS 가 처음부터 그려 서버 렌더와 첫 그림이 같고,
+ * 훅은 --hero-text · --hero-reveal 만 바꾼다(transform · opacity 만 움직인다).
+ * 히어로 높이 = 한 화면 + --pin-distance(HERO_PIN.distance). 무대는 top 0 에 붙고 상단바(--header-h) 아래를 비워 둔다.
  */
-.hero[data-pinned="true"] {
-  height: calc(100svh - var(--header-h) + 800px);
-}
-.hero[data-pinned="true"] .stage {
-  position: sticky;
-  top: var(--header-h);
-  height: calc(100svh - var(--header-h));
-  overflow: hidden;
-}
-.hero[data-pinned="true"] .inner {
-  position: static;
-  padding: 0;
-}
-.hero[data-pinned="true"] .text {
-  position: absolute;
-  inset: 0;
-  align-items: center;
-  justify-content: space-between;
-  max-width: var(--content-max);
-  margin-inline: auto;
-  padding-inline: 40px;
-  opacity: calc(1 - var(--hero-text, 0));
-  transform: translateY(calc(var(--hero-text, 0) * -32px));
-}
-.hero[data-text-gone] .text {
-  visibility: hidden;
-}
-.hero[data-pinned="true"] .rise {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-/* 첫 그림(JS 전)에도 숨긴다 */
-.hero[data-pinned="true"]:not([style*="--hero-reveal"]) .rise,
-.hero[data-rise-hidden] .rise {
-  visibility: hidden;
-}
-/* 영상 창: 제자리에서 가운데 한 점부터 넓어진다 */
-.hero[data-pinned="true"] .window {
-  position: absolute;
-  top: 56px;
-  left: 50%;
-  width: min(1200px, calc(100% - 80px));
-  transform: translateX(-50%);
-  pointer-events: auto;
-  /* 가운데 한 점(위아래 · 양옆 50% 잘림)에서 시작해 영상 비율 그대로 자란다. 다 열리면 80px 더 (테두리까지 보이게) */
-  clip-path: inset(
-    calc((1 - var(--hero-reveal, 0)) * 50% - var(--hero-reveal, 0) * 80px)
-      calc((1 - var(--hero-reveal, 0)) * 50% - var(--hero-reveal, 0) * 80px)
-  );
-}
-/* 아래 150px 는 바탕으로 사라진다 */
-.hero[data-pinned="true"] .rise::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 150px;
-  background: linear-gradient(to bottom, transparent, var(--bg-page) 70%);
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero[data-pinnable] {
+    --pin-distance: 720px;
+    height: calc(100svh + var(--pin-distance));
+    /* 무대가 상단바 뒤 화면 맨 위(0)부터 시작해야 제목이 상단바 포함 진짜 가운데에 온다 */
+    padding-top: 0;
+  }
+  .hero[data-pinnable] .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+  .hero[data-pinnable] .inner {
+    position: relative;
+    height: 100%;
+    padding: 0 80px;
+  }
+
+  /* 제목 · 버튼: 상단바 아래 남은 화면 가운데. 스크롤하면 흐려지며 위로 24px */
+  .hero[data-pinnable] .copy {
+    position: absolute;
+    /* 상단바가 투명하게 겹치므로 화면 전체(무대)의 위아래 가운데에 둔다 */
+    inset: 0 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: calc(1 - var(--hero-text));
+    transform: translateY(calc(var(--hero-text) * -24px));
+    will-change: opacity, transform;
+  }
+  .hero[data-pinnable][data-text-gone] .copy {
+    visibility: hidden;
+  }
+
+  /*
+   * 영상 창 (이전 효과 그대로): 영상은 제자리 · 원래 크기에 두고, 가운데 한 점에서 테두리가 넓어지며 드러난다.
+   * clip-path 가 위아래 · 양옆 50% 잘림에서 시작해 --hero-reveal 이 1 이 되면 -80px 까지 열린다 (테두리 · 그림자까지 보이게)
+   */
+  .hero[data-pinnable] .window {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(100% - 160px, 1120px, (100svh - var(--header-h) - 120px) * 1.6);
+    margin: 0;
+    transform: translate(-50%, calc(-50% + var(--header-h) / 2));
+    clip-path: inset(
+      calc((1 - var(--hero-reveal)) * 50% - var(--hero-reveal) * 80px)
+      calc((1 - var(--hero-reveal)) * 50% - var(--hero-reveal) * 80px)
+    );
+    will-change: clip-path;
+  }
 }

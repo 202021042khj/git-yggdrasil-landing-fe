@@ -1,5 +1,4 @@
 import Collapse from "@/components/common/Collapse";
-import SectionHead from "@/components/common/SectionHead";
 import CommandChip from "../shared/CommandChip";
 import GuideColumn from "../shared/GuideColumn";
 import { MAC_QUARANTINE_COMMAND } from "../../constants";
@@ -15,7 +14,7 @@ type FirstRunSectionProps = Pick<UseDownloadLogicResult, "isAdvancedOpen" | "tog
   idPrefix?: string;
 };
 
-/** 처음 열기 (잉크 띠): macOS | Windows 단계를 나란히(모바일은 쌓음, 감지된 쪽이 먼저). macOS 아래 "손상됨" 고급 안내는 접어 둔다 */
+/** 처음 열기 (surface 띠): macOS | Windows 단계를 나란히(모바일은 쌓음, 감지된 쪽이 먼저). macOS 아래 "손상됨" 고급 안내는 접어 둔다 */
 const FirstRunSection = ({ t, isAdvancedOpen, toggleAdvanced, recommendedPlatform, idPrefix = "" }: FirstRunSectionProps) => {
   const guides =
     recommendedPlatform === "windows" ? [...t.firstRunGuides].reverse() : t.firstRunGuides;
@@ -25,10 +24,12 @@ const FirstRunSection = ({ t, isAdvancedOpen, toggleAdvanced, recommendedPlatfor
     <section
       id={`${idPrefix}first-run`}
       aria-labelledby={`${idPrefix}first-run-title`}
-      className={cn(section.section, section.divided, section.ink)}
+      className={cn(section.section, section.divided, section.surface)}
     >
       <div className={section.inner}>
-        <SectionHead headingId={`${idPrefix}first-run-title`} onInk {...t.firstRunHead} />
+        <h2 id={`${idPrefix}first-run-title`} className={styles.title}>
+          {t.firstRunHead.title}
+        </h2>
         <div className={styles.guides}>
           {guides.map((guide) => (
             <GuideColumn key={guide.id} guide={guide} idPrefix={idPrefix}>
@@ -44,7 +45,7 @@ const FirstRunSection = ({ t, isAdvancedOpen, toggleAdvanced, recommendedPlatfor
                     <span className={cn(text.label, styles.tipTag)}>
                       {t.quarantineTip.tag}
                     </span>
-                    <span className={cn(text.headingM, styles.tipTitle)}>{t.quarantineTip.title}</span>
+                    <span className={cn(text.bodyL, styles.tipTitle)}>{t.quarantineTip.title}</span>
                     <span aria-hidden="true" className={cn(text.code, styles.tipArrow)}>
                       {isAdvancedOpen ? "↓" : "→"}
                     </span>
@@ -52,7 +53,7 @@ const FirstRunSection = ({ t, isAdvancedOpen, toggleAdvanced, recommendedPlatfor
                   <Collapse open={isAdvancedOpen} id={tipId}>
                     <div className={styles.tipBody}>
                       <p className={cn(text.bodyM, styles.muted)}>{t.quarantineTip.body}</p>
-                      <CommandChip command={MAC_QUARANTINE_COMMAND} copyLabel={t.copy} tone="line" />
+                      <CommandChip command={MAC_QUARANTINE_COMMAND} copyLabel={t.copy} />
                     </div>
                   </Collapse>
                 </div>

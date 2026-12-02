@@ -4,14 +4,13 @@
  * 쓰는 법: className={cn(text.label, styles.meta)}
  */
 
-/* 영문 대문자 라벨: JetBrains Mono 12 / 500 / 넓은 자간 */
+/* 작은 라벨: Pretendard 13 / 600, 문장형 (v2 에서 대문자 · 넓은 자간 mono 라벨은 없앴다) */
 .label {
-  font-family: var(--family-code);
+  font-family: var(--family-sans);
   font-size: var(--type-label-m);
   line-height: var(--type-label-m-line);
   letter-spacing: var(--type-label-m-tracking);
-  font-weight: 500;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 /* 코드 · 명령 · 날짜: JetBrains Mono 14 */
@@ -35,16 +34,18 @@
   line-height: var(--type-body-m-line);
 }
 
-/* 세리프 소제목 24 */
+/* 소제목 24 (ExtraBold) */
 .headingM {
-  font-family: var(--family-serif);
+  font-family: var(--family-sans);
+  font-weight: var(--weight-heading);
   font-size: var(--type-heading-m);
   line-height: var(--type-heading-m-line);
   letter-spacing: var(--type-heading-m-tracking);
 }
 /* 모바일 heading-m(24) → 태블릿부터 heading-l(40) */
 .headingResponsive {
-  font-family: var(--family-serif);
+  font-family: var(--family-sans);
+  font-weight: var(--weight-heading);
   font-size: var(--type-heading-m);
   line-height: var(--type-heading-m-line);
   letter-spacing: var(--type-heading-m-tracking);
@@ -52,31 +53,29 @@
 
 /*
  * 섹션 제목 = 히어로 제목과 같은 크기 (모바일 30 · 태블릿부터 56).
- * 글꼴은 페이지 언어로 고른다: 한글은 Noto Serif KR 600 (Playfair 에 한글이 없다), 영문은 Playfair 500. 둘 다 정자체
+ * Pretendard Black, 자간 -3% (한글 · 영문 같은 글꼴)
  */
 .title {
-  font-family: var(--family-display);
-  font-weight: 500;
+  font-family: var(--family-sans);
+  font-weight: var(--weight-display);
   font-size: var(--type-hero-sm);
   line-height: var(--type-hero-sm-line);
   letter-spacing: var(--type-hero-sm-tracking);
   word-break: keep-all;
 }
-:lang(ko) .title {
-  font-family: var(--family-serif);
-  font-weight: 600;
-}
 
-/* Playfair 큰 제목 44 (정자체 — 이탤릭은 로고에만 쓴다) */
+/* 큰 제목 44 (Pretendard Black) */
 .displayM {
-  font-family: var(--family-display);
+  font-family: var(--family-sans);
+  font-weight: var(--weight-display);
   font-size: var(--type-display-m);
   line-height: var(--type-display-m-line);
   letter-spacing: var(--type-display-m-tracking);
 }
 /* 모바일 display-m(44) → 태블릿부터 display-l(72) */
 .displayResponsive {
-  font-family: var(--family-display);
+  font-family: var(--family-sans);
+  font-weight: var(--weight-display);
   font-size: var(--type-display-m);
   line-height: var(--type-display-m-line);
   letter-spacing: var(--type-display-m-tracking);

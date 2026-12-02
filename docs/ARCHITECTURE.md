@@ -114,7 +114,7 @@ Worked example (paths under `features/example/components/`):
 ## Shared infra layout
 
 - `features/<feature>/` — one folder per feature; see Feature folders above.
-- `components/common/` — shared UI pieces used by several features (`CtaButton`, `SectionHead`, `Shape`, `Collapse`, `LanguageMenu`, `LanguageToggle`), each with its own `.module.css`.
+- `components/common/` — shared UI pieces used by several features (`CtaButton`, `SectionHead`, `Collapse`, `LanguageMenu`, `LanguageToggle`), each with its own `.module.css`.
 - `styles/` — shared CSS Modules (`section`, `text`, `screen`). See "스타일(CSS Modules)".
 - `hooks/` — only hooks used by several features (`useCopyClipboard`, `useLocaleSwitch`, `useMobileMenu`). A page's logic hook lives in its feature.
 - `lib/` — pure helper functions only, no React (`i18n`, `site`, `github`, `detectPlatform`, and `utils.ts`'s `cn()` class-name joiner).
@@ -138,8 +138,8 @@ khj-fe-template 의 규칙을 그대로 따르고, 다른 점만 적는다.
 - **기능은 `features/main`("/ko" · "/en" 랜딩)과 `features/download`("/ko/download" · "/en/download" 다운로드) 둘.** 예제(`app/example`, `features/example`)는 지웠다. 주소 · 언어는 아래 "다국어(i18n)".
   - `components/HomeScreen.tsx` — 서버 페이지가 넘긴 `{ lang, dict }` 로 `useHomeLogic()` 을 한 번 부르고 Desktop/Mobile 을 CSS 로 가른다. 훅이 state · effect 를 써서 `"use client"`.
   - `components/sections/` — 섹션. 상단바만 Desktop/Mobile 로 나눴다(모바일은 서랍 메뉴로 구조가 다름).
-  - `components/shared/` — 이 기능 안에서 여러 섹션이 같이 쓰는 조각(LogoMark · LogoLockup · Shape · DemoVideo). 다른 기능이 생겨 같이 쓰게 되면 `components/common/` 으로 옮긴다.
-  - `hooks/` — `useHomeLogic`(페이지 로직) 과 모션 훅(`useHeroPin` · `useScrollPin` · `useMediaQuery`). 지금은 이 기능만 쓰므로 기능 안에 둔다.
+  - `components/shared/` — 이 기능 안에서 여러 섹션이 같이 쓰는 조각(LogoMark · LogoLockup · DemoVideo). 다른 기능이 생겨 같이 쓰게 되면 `components/common/` 으로 옮긴다.
+  - `hooks/` — `useHomeLogic`(페이지 로직) 과 모션 훅(`useHeroSpotlight` 등고선 스포트라이트). 지금은 이 기능만 쓰므로 기능 안에 둔다.
   - `constants.ts` — 언어와 무관한 구조(스크린샷 · 도형 · 명령 · 메뉴 순서)와 모션 값, `i18n/{ko,en}.ts` — 화면 문구, `types.ts` — 구조 · 사전(`HomeDictionary` · `ChromeDictionary`) 타입.
 - **`features/download`** — 다운로드 화면. 경로가 하나라 `<route-part>/` 단계 없이 `components/DownloadScreen.tsx` · `DesktopPage` · `MobilePage` · `sections/`(Downloads: 버전 · 제목 · 감지 칩 + 카드, FirstRun: 잉크 띠의 설치 후 실행 도움말) · `shared/`(PlatformCard · FileRow · GuideColumn · CommandChip).
   - 별도 기능으로 둔 이유: 홈과 상태(감지 · 고급 안내 펼침)도, 문구도 겹치지 않는다. 홈의 route-part 로 넣으면 `features/main` 이 두 화면의 로직을 같이 갖게 된다.
@@ -152,7 +152,7 @@ khj-fe-template 의 규칙을 그대로 따르고, 다른 점만 적는다.
   - 본문은 한 벌만 그리고(앵커가 겹치지 않게) 상단바만 데스크톱 / 모바일로 가른다. 데스크톱은 목차가 왼쪽에 붙어 따라온다.
   - 경로 상수 `DOCS_PATH` 는 `features/main/constants.ts` 에 둔다(main ↔ docs 가 서로 import 하지 않도록).
 - **검색엔진용**: `app/sitemap.ts`(→ /sitemap.xml, 화면마다 ko · en 주소와 hreflang) · `app/robots.ts`(→ /robots.txt). 화면 목록은 `lib/site.ts` 의 `SITE_PATHS`, 주소는 `NEXT_PUBLIC_SITE_URL` — 새 화면을 만들면 `SITE_PATHS` 에 더한다.
-- **둘 이상의 기능이 쓰는 것**: `components/common/Shape.tsx`(도형, `features/main/components/shared` 에서 옮김), `hooks/useMobileMenu.ts`(서랍 메뉴 · Esc · 스크롤 막기), `lib/detectPlatform.ts`(UA Client Hints → UA → WebGL 순으로 OS · CPU 추정). 연필 나무는 전역 클래스 `.pencil-tree`(globals.css, 홈 히어로).
+- **둘 이상의 기능이 쓰는 것**: `hooks/useMobileMenu.ts`(서랍 메뉴 · Esc · 스크롤 막기), `lib/detectPlatform.ts`(UA Client Hints → UA → WebGL 순으로 OS · CPU 추정). 홈 히어로 등고선은 `public/media/contours.svg` 를 CSS mask 로 칠한다(스포트라이트: `features/main/hooks/useHeroSpotlight.ts`). 데스크톱 히어로 고정 스크롤은 `features/main/hooks/useHeroPin.ts`(+ `useScrollPin.ts` · `useMediaQuery.ts`, 값은 `constants.ts` 의 `HERO_PIN`): `HeroSection` 의 `pinnable`(DesktopPage 만) 이고 ≥1024px · 마우스 · 움직임 줄이기 아님이면 무대가 sticky 로 붙은 채 제목 · 버튼이 사라지고 영상 틀이 커진다. 배치는 CSS 미디어 쿼리, 진행값만 rAF 로 `--hero-text` · `--hero-reveal` 에 넣는다.
 - **`components/common/`** 에 더한 것: `CtaButton`(`href` 를 주면 링크, "/..." 는 `next/link`. 없으면 더미 버튼) · `SectionHead` · `Collapse`(펼침 상자) · `LanguageMenu`(상단바 언어 드롭다운) · `LanguageToggle`(모바일 서랍의 두 언어 버튼). 기능과 무관한 조각이다. 둘이 같이 쓰는 `hooks/useLocaleSwitch.ts`(다른 언어 주소 · 쿠키 기억 · #앵커 유지).
 - **스타일은 CSS Modules** — 템플릿은 Tailwind 클래스를 `className` 에 직접 쓰지만, 이 프로젝트의 화면 코드(`features/**`, `components/common/` 의 랜딩 조각)는 컴포넌트 옆 `<Name>.module.css` 에 일반 CSS 로 쓴다. 아래 "스타일(CSS Modules)" 절.
 - **디자인 토큰**은 Figma "Landing · Home" 기준으로 `app/globals.css` 에 더했다(색 · 글자 · z 순서 · 모션). `@theme inline` 은 Tailwind 클래스용이라 CSS 변수로 남지 않으므로, CSS Modules 가 쓰는 값은 `:root` 에 따로 둔다(`--bg-*` · `--text-*` · `--border-*` 색, `--family-*` 글꼴, `--type-*` 글자 스타일, `--motion-*`, `--header-h`, `--content-max`).
@@ -169,7 +169,7 @@ styles/
 ├── section.module.css         ← 섹션 틀: .section(바깥 여백) · .divided(위 3px 선, 첫 섹션 빼고 모두) · .page/.surface/.ink(바탕) · .inner(최대 1280 · 제목 간격)
 ├── text.module.css            ← 글자 스타일: .title(섹션 · 히어로 제목, 언어별 글꼴) · .label · .code · .bodyM/.bodyL · .headingM · .displayM 와 반응형(…Responsive)
 └── screen.module.css          ← 화면 뼈대: 데스크톱/모바일 트리를 768px 에서 가르기 (HomeScreen · DownloadScreen)
-app/globals.css                ← 토큰(:root) · 다크 모드 값 · 전역 규칙(html/body, .press 누름 효과, .visually-hidden, .pencil-tree)
+app/globals.css                ← 토큰(:root) · 다크 모드 값 · 전역 규칙(html/body, .press 누름 효과, .visually-hidden)
 ```
 
 - **값은 토큰으로**: 색은 `var(--text-primary)` · `var(--bg-page)` 처럼 시맨틱 변수만 쓴다(다크 모드는 globals.css 가 변수 값만 바꾼다). 두 테마에서 같아야 하는 색만 원시 값(`--ygg-beige-50` 등).
@@ -177,7 +177,7 @@ app/globals.css                ← 토큰(:root) · 다크 모드 값 · 전역 
 - **반응형**: 모바일 값을 먼저 쓰고 `@media (min-width: 768px)`(md) · `@media (min-width: 1024px)`(lg) 에서 덮는다. 미디어 쿼리에는 변수를 못 써서 숫자로 쓴다.
 - **상태는 data · aria 속성으로**: `[aria-expanded="true"]` · `[aria-current="true"]` · `[data-pinned="true"]` 처럼 이미 있는 속성을 선택자로 쓴다(상태마다 클래스를 붙이지 않는다). 고정 스크롤 규칙은 그 섹션 CSS 안에 있다(`HeroSection.module.css`).
 - **자식 크기를 바꿀 때는 props 로**: 다른 컴포넌트의 CSS 를 `className` 으로 덮어쓰면 CSS 순서에 따라 결과가 바뀐다. 크기 같은 값은 props 로 넘긴다(예: `<LogoMark size={32} />`). `className` 으로는 레이아웃 속성(정렬 · 그리드 칸)만 더한다.
-- **Tailwind 클래스는 쓰지 않는다.** `@import "tailwindcss"` 는 기본 CSS 초기화(preflight)용으로만 남아 있다. 전역 클래스는 globals.css 의 `.press` · `.visually-hidden` · `.pencil-tree` 셋뿐이다.
+- **Tailwind 클래스는 쓰지 않는다.** `@import "tailwindcss"` 는 기본 CSS 초기화(preflight)용으로만 남아 있다. 전역 클래스는 globals.css 의 `.press` · `.visually-hidden` 둘뿐이다.
 
 ### 다국어(i18n)
 

@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import Shape from "@/components/common/Shape";
 import type { FirstRunGuide } from "../../types";
 import { cn } from "@/lib/utils";
 import text from "@/styles/text.module.css";
@@ -16,22 +15,21 @@ interface GuideColumnProps {
 const GuideColumn = ({ guide, idPrefix = "", children }: GuideColumnProps) => (
   <section aria-labelledby={`${idPrefix}guide-${guide.id}`} className={styles.column}>
     <div className={styles.head}>
-      <Shape kind={guide.shape} size={20} tone="brand" />
-      <h3 id={`${idPrefix}guide-${guide.id}`} className={cn(text.headingM, styles.heading)}>
+      <h3 id={`${idPrefix}guide-${guide.id}`} className={cn(text.headingM, styles.columnTitle)}>
         {guide.title}
       </h3>
     </div>
     <ol className={styles.steps}>
       {guide.steps.map((step, index) => (
         <li key={step.title} className={styles.step}>
-          <span aria-hidden="true" className={cn(text.displayM, styles.number)}>
+          <span aria-hidden="true" className={styles.number}>
             {index + 1}
           </span>
           <div className={styles.content}>
-            <p className={cn(text.headingM, styles.heading)}>{step.title}</p>
+            <p className={styles.stepTitle}>{step.title}</p>
             <p className={cn(text.bodyM, styles.muted)}>{step.body}</p>
             {step.ui && (
-              <span className={cn(text.code, styles.ui)}>
+              <span className={cn(text.label, styles.ui)}>
                 {step.ui}
               </span>
             )}

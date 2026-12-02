@@ -1,4 +1,3 @@
-import type { ShapeKind } from "@/components/common/Shape";
 import type { DetectedArch } from "@/lib/detectPlatform";
 
 /** 설치 파일이 있는 운영체제 (electron-builder: mac dmg · win nsis · linux AppImage) */
@@ -18,7 +17,6 @@ export interface PlatformInfo {
   id: PlatformId;
   /** 운영체제 이름 (번역하지 않음) */
   title: string;
-  shape: ShapeKind;
   files: DownloadFile[];
 }
 
@@ -52,7 +50,6 @@ export interface FirstRunStep {
 export interface FirstRunGuide {
   id: "mac" | "windows";
   title: string;
-  shape: ShapeKind;
   steps: FirstRunStep[];
   note: string;
 }
@@ -63,17 +60,11 @@ export interface AdvancedTip {
   body: string;
 }
 
-export interface SectionCopy {
-  eyebrow?: string;
-  title: string;
-  description?: string;
-}
-
 /** 다운로드 화면 문구 전체 (i18n/{ko,en}.ts). 한 언어라도 빠지면 타입 오류가 난다 */
 export interface DownloadDictionary {
   metadata: { title: string; description: string };
   /** 화면 제목 + 버전 라벨 */
-  intro: SectionCopy;
+  intro: { version: string; title: string };
   /** 자동 감지 칩 문구 */
   detect: Record<DetectKey, string>;
   recommendedTag: string;
@@ -85,7 +76,7 @@ export interface DownloadDictionary {
   platforms: Record<PlatformId, PlatformCopy>;
   /** 파일 이름표 ("Apple Silicon" 처럼 사람이 고르는 이름) */
   files: Record<FileId, string>;
-  firstRunHead: SectionCopy;
+  firstRunHead: { title: string };
   firstRunGuides: FirstRunGuide[];
   /** macOS "손상되었습니다" 대처 (명령은 constants.ts MAC_QUARANTINE_COMMAND) */
   quarantineTip: AdvancedTip;

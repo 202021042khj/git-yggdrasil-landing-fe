@@ -1,5 +1,3 @@
-import Shape from "@/components/common/Shape";
-import SectionHead from "@/components/common/SectionHead";
 import FileRow from "../shared/FileRow";
 import PlatformCard from "../shared/PlatformCard";
 import { PLATFORMS, RELEASES_URL } from "../../constants";
@@ -20,7 +18,7 @@ type DownloadsSectionProps = Pick<UseDownloadLogicResult, "recommendedPlatform" 
 const byId = (id: PlatformId) => PLATFORMS.find((platform) => platform.id === id)!;
 
 /**
- * 다운로드 화면 첫 섹션: 버전 · 제목 · 자동 감지 칩, 그 아래 카드.
+ * 다운로드 화면 첫 섹션: 버전 알약 · 큰 제목 · 감지 한 줄, 그 아래 카드.
  * 내려받기: 데스크톱은 macOS | Windows 카드를 나란히(감지된 쪽 강조) + 아래 Linux 한 줄, 모바일은 카드를 쌓는다.
  * 모든 링크는 GitHub Releases 의 latest/download 주소다.
  */
@@ -39,10 +37,16 @@ const DownloadsSection = ({ t, detectKey, recommendedPlatform, recommendedFiles,
     <section aria-labelledby={`${idPrefix}download-title`} className={styles.downloads}>
       <div className={styles.inner}>
         <div className={styles.head}>
-          <SectionHead as="h1" headingId={`${idPrefix}download-title`} {...t.intro} />
+          <p className={cn(text.code, styles.version)}>{t.intro.version}</p>
+          <h1 id={`${idPrefix}download-title`} className={styles.title}>
+            {t.intro.title}
+          </h1>
           {/* 감지 결과는 브라우저에서 바뀌므로 화면 낭독기에 알린다 */}
-          <p role="status" className={cn(text.code, styles.status)}>
-            <Shape kind="circle" size={10} tone={detectKey === "mobile" || detectKey === "unknown" ? "clay" : "brand"} />
+          <p role="status" className={cn(text.bodyL, styles.status)}>
+            <span
+              aria-hidden="true"
+              className={cn(styles.dot, (detectKey === "mobile" || detectKey === "unknown") && styles.dotMuted)}
+            />
             {t.detect[detectKey]}
           </p>
         </div>
@@ -60,18 +64,20 @@ const DownloadsSection = ({ t, detectKey, recommendedPlatform, recommendedFiles,
           ))}
         </div>
         {!stacked && !linuxRecommended && (
-          <FileRow t={t} file={linux.files[0]} recommended={false} />
+          <div className={styles.linux}>
+            <FileRow t={t} file={linux.files[0]} recommended={false} />
+          </div>
         )}
         <div className={styles.releases}>
           <a
             href={RELEASES_URL}
             target="_blank"
             rel="noreferrer"
-            className={cn(text.label, styles.releasesLink)}
+            className={cn(text.bodyM, styles.releasesLink)}
           >
             {t.releasesLink.label} <span aria-hidden="true">↗</span>
           </a>
-          <p className={cn(text.code, styles.note)}>{t.releasesLink.note}</p>
+          <p className={cn(text.bodyM, styles.note)}>{t.releasesLink.note}</p>
         </div>
       </div>
     </section>

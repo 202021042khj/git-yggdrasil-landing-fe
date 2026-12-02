@@ -24,7 +24,6 @@ export const PLATFORMS: PlatformInfo[] = [
   {
     id: "mac",
     title: "macOS",
-    shape: "circle",
     files: [
       { id: "mac-arm64", fileName: "Yggdrasil-mac-arm64.dmg", arch: "arm64" },
       { id: "mac-x64", fileName: "Yggdrasil-mac-x64.dmg", arch: "x64" },
@@ -33,13 +32,11 @@ export const PLATFORMS: PlatformInfo[] = [
   {
     id: "windows",
     title: "Windows",
-    shape: "square",
     files: [{ id: "win-x64", fileName: WINDOWS_SETUP_FILE, arch: "any" }],
   },
   {
     id: "linux",
     title: "Linux",
-    shape: "triangle",
     files: [{ id: "linux-x64", fileName: "Yggdrasil-linux-x64.AppImage", arch: "any" }],
   },
 ];

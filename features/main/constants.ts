@@ -34,30 +34,37 @@ export const NAV_TARGETS: NavTarget[] = ["features", "news", "docs"];
  */
 export const mediaSrc = (lang: Locale, file: string): string => (lang === "en" ? `/media/en/${file}` : `/media/${file}`);
 
-export const SHOT_WIDTH = 2732;
-export const SHOT_HEIGHT = 1708;
+export const SHOT_WIDTH = 1600;
+export const SHOT_HEIGHT = 1000;
 
 export const FEATURES: Feature[] = [
-  { id: "drag", file: "shot-drag.png", shape: "circle", docs: "drag" },
-  { id: "menu", file: "shot-menu.png", shape: "square", docs: "menu" },
-  { id: "diff", file: "shot-detail-diff.png", shape: "triangle", docs: "diff" },
-  { id: "conflict", file: "shot-conflict.png", shape: "circle", docs: "conflict" },
-  { id: "rebase", file: "shot-rebase.png", shape: "square", docs: "rebase" },
+  { id: "drag", file: "shot-drag.png", docs: "drag" },
+  { id: "menu", file: "shot-menu.png", docs: "menu" },
+  { id: "diff", file: "shot-detail-diff.png", docs: "diff" },
+  { id: "conflict", file: "shot-conflict.png", docs: "conflict" },
+  { id: "rebase", file: "shot-rebase.png", docs: "rebase" },
 ];
 
-// ---------- 모션 (참조 페이지 값) ----------
+// ---------- 모션 ----------
 
-/*
- * 랜딩 모션 값. 참조 홈(payday-developers-fe, constants/customer/customerHome.ts)의 값을 그대로 옮겼다.
- * 스크롤 거리(px)는 무대가 상단바 아래 붙은 뒤부터 잰다. CSS 쪽 거리(800 등)는 HeroSection.module.css 와 같아야 한다.
+/** 히어로 등고선 스포트라이트 (Figma "Spec · Hero spotlight"): 포인터를 lerp 0.18 로 따라간다. 터치 기기에서는 끈다 */
+export const HERO_SPOTLIGHT = {
+  lerp: 0.18,
+  touchQuery: "(hover: none), (pointer: coarse)",
+} as const;
+
+/**
+ * 히어로 고정 스크롤 (데스크톱 ≥1024px · 마우스 · 움직임 줄이기 아님). 무대가 붙은 채 distance(px) 만큼 스크롤하는 동안
+ * 0 → textEnd: 제목 · 버튼이 흐려지며 위로 24px (linear),
+ * revealStart → revealEnd: 아래에 걸쳐 있던 영상 틀이 올라오며 0.72 → 1 배로 커진다 (smoothstep).
+ * query 는 HeroSection.module.css 의 고정 미디어 쿼리와 같아야 한다. distance 는 CSS 의 --pin-distance 와 같다.
  */
-
-/** 히어로 고정: 붙은 채 800px. 0 → 240 글 사라짐(위로 32, linear) · 120 → 760 영상 창이 가운데 한 점부터 열림(smoothstep) */
 export const HERO_PIN = {
-  distance: 800,
-  textEnd: 240,
-  revealStart: 120,
-  revealEnd: 760,
+  distance: 720,
+  textEnd: 280,
+  revealStart: 40,
+  revealEnd: 680,
+  query: "(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
 } as const;
 
 export const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";

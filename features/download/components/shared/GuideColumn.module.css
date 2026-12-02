@@ -1,4 +1,4 @@
-/* 처음 열기 단계 목록 한 열 (잉크 띠 위, Figma Column/macOS · Column/Windows, 줄마다 Download/Step) */
+/* 처음 열기 단계 목록 한 열 (surface 띠 위): 열 제목 + 번호 단계 (단계 사이 1px 옅은 선) */
 .column {
   display: flex;
   flex-direction: column;
@@ -6,16 +6,11 @@
 }
 
 .head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border-bottom: 3px solid var(--text-on-ink);
-  padding-bottom: 16px;
+  padding-bottom: 8px;
 }
 
-.heading {
-  font-weight: 600;
-  color: var(--text-on-ink);
+.columnTitle {
+  color: var(--text-primary);
 }
 
 .steps {
@@ -26,17 +21,24 @@
 .step {
   display: flex;
   gap: 16px;
-  border-bottom: 1px solid color-mix(in srgb, var(--text-on-ink) 20%, transparent);
-  padding-block: 24px;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-block: 20px;
 }
 
-/* 단계 번호: Playfair 이탤릭 초록 */
+/* 단계 번호: 32px 둥근 브랜드 들판 배지 */
 .number {
+  display: inline-flex;
   flex-shrink: 0;
-  width: 28px;
-  line-height: 1;
-  font-weight: 500;
-  color: var(--text-brand-on-ink);
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--brand-field);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-brand);
 }
 
 .content {
@@ -44,30 +46,38 @@
   flex: 1;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
+  padding-top: 4px;
+}
+
+.stepTitle {
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .muted {
-  color: color-mix(in srgb, var(--text-on-ink) 80%, transparent);
+  color: var(--text-secondary);
 }
 
-/* 누를 버튼 · 메뉴 이름 */
+/* 누를 버튼 · 메뉴 이름: 작은 회색 칩 */
 .ui {
-  border: 3px solid color-mix(in srgb, var(--text-on-ink) 50%, transparent);
-  padding: 4px 16px;
-  color: var(--text-on-ink);
+  margin-top: 2px;
+  border-radius: 6px;
+  background: var(--bg-muted);
+  padding: 2px 10px;
+  color: var(--text-primary);
 }
 
 .note {
-  padding-top: 24px;
+  padding-top: 20px;
 }
 
 @media (min-width: 768px) {
   .step {
-    gap: 24px;
-  }
-  .number {
-    width: 40px;
+    gap: 20px;
+    padding-block: 24px;
   }
 }

@@ -1,13 +1,20 @@
+/* 까마귀 로고 색 (Figma "Logo/v2/Raven-A"). 라이트: 윗부리가 더 어둡게, 다크: 윗부리가 더 밝게. 눈은 둘 다 흰색 */
 .mark {
   flex-shrink: 0;
 }
-.brand {
-  fill: var(--bg-brand);
-}
-.clay {
-  fill: var(--bg-accent);
-}
-/* 마디 고리 안쪽은 바탕색으로 비워 보이게 */
-.hollow {
-  fill: var(--bg-page);
+.f1 { fill: #5aa9c4; }
+.f2 { fill: #2b6173; }
+.f3 { fill: #214f5e; }
+.f4 { fill: #183d49; }
+.beakUp { fill: #102a32; }
+.beakLow { fill: #3a87a1; }
+.eye { fill: #ffffff; }
+
+@media (prefers-color-scheme: dark) {
+  .f1 { fill: #92c3d3; }
+  .f2 { fill: #5aa9c4; }
+  .f3 { fill: #3a87a1; }
+  .f4 { fill: #2b6173; }
+  .beakUp { fill: #92c3d3; }
+  .beakLow { fill: #2b6173; }
 }

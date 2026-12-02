@@ -9,15 +9,15 @@ import styles from "./FileRow.module.css";
 interface FileRowProps {
   t: DownloadDictionary;
   file: DownloadFile;
-  /** 추천 파일이면 Primary 버튼 */
+  /** 추천 파일이면 브랜드 들판 + Primary 버튼, 아니면 회색 판 + 테두리 버튼 */
   recommended: boolean;
 }
 
-/** 다운로드 파일 한 줄 (Figma Download/FileRow: 데스크톱 Layout=Row, 모바일 Layout=Stack) */
+/** 다운로드 파일 한 줄 (v2: 데스크톱 가로, 모바일 세로) */
 const FileRow = ({ t, file, recommended }: FileRowProps) => (
-  <div className={styles.row}>
+  <div className={cn(styles.row, recommended && styles.recommended)}>
     <div className={styles.info}>
-      <p className={cn(text.headingM, styles.name)}>{t.files[file.id]}</p>
+      <p className={styles.name}>{t.files[file.id]}</p>
       <p className={cn(text.code, styles.fileName)}>{file.fileName}</p>
     </div>
     <CtaButton

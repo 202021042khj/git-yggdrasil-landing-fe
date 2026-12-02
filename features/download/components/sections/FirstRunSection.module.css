@@ -1,20 +1,26 @@
-/* 설치 후 실행 도움말 (잉크 띠): macOS | Windows 단계를 나란히 (모바일 · 태블릿은 쌓는다) */
+/* 설치 후 실행 도움말 (surface 띠): 큰 제목 + macOS | Windows 단계를 나란히 (모바일 · 태블릿은 쌓는다) */
+.title {
+  font-family: var(--family-sans);
+  font-weight: var(--weight-display);
+  font-size: var(--type-hero-sm);
+  line-height: var(--type-hero-sm-line);
+  letter-spacing: -0.04em;
+  word-break: keep-all;
+  color: var(--text-primary);
+}
+
 .guides {
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
   gap: 48px;
 }
-@media (min-width: 1024px) {
-  .guides {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 64px;
-  }
-}
 
 /* macOS 아래 "손상됨" 고급 안내 (접어 둔다) */
 .tip {
   margin-top: 24px;
-  border: 3px solid color-mix(in srgb, var(--text-on-ink) 50%, transparent);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-page);
 }
 
 .tipButton {
@@ -23,28 +29,30 @@
   align-items: center;
   gap: 12px;
   width: 100%;
-  padding: 20px;
+  padding: 16px 20px;
+  border-radius: 12px;
   text-align: left;
 }
 .tipButton:focus-visible {
-  outline: 3px solid var(--text-brand-on-ink);
-  outline-offset: -3px;
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 .tipTag {
-  background: var(--bg-accent);
-  padding: 4px 8px;
-  color: var(--text-on-color);
+  border-radius: 999px;
+  background: var(--tag-bg);
+  padding: 2px 10px;
+  color: var(--tag-fg);
 }
 
 .tipTitle {
   flex: 1;
-  font-weight: 600;
-  color: var(--text-on-ink);
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .tipArrow {
-  color: var(--text-on-ink);
+  color: var(--text-secondary);
 }
 
 .tipBody {
@@ -55,14 +63,18 @@
 }
 
 .muted {
-  color: color-mix(in srgb, var(--text-on-ink) 80%, transparent);
+  color: var(--text-secondary);
 }
 
 @media (min-width: 768px) {
-  .tipButton {
-    padding: 24px;
+  .title {
+    font-size: var(--type-hero);
+    line-height: var(--type-hero-line);
   }
-  .tipBody {
-    padding: 0 24px 24px;
+}
+@media (min-width: 1024px) {
+  .guides {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px;
   }
 }

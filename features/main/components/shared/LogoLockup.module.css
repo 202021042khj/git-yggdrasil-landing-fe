@@ -1,4 +1,4 @@
-/* 로고 + "Yggdrasil / FOR GIT" 글자 */
+/* 로고 + "Yggdrasil" 글자 (Pretendard Bold) */
 .lockup {
   display: flex;
   align-items: center;
@@ -6,28 +6,13 @@
   color: var(--text-primary);
 }
 
-.words {
-  display: flex;
-  flex-direction: column;
+.name {
+  font-family: var(--family-sans);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 19px;
   line-height: 1;
 }
-
-/* 이탤릭은 사이트에서 로고 글자에만 쓴다 (브랜드 표시) */
-.name {
-  font-family: var(--family-display);
-  font-style: italic;
-  letter-spacing: -0.015em;
-  font-size: 20px;
-}
 .sm .name {
-  font-size: 16px;
-}
-
-.tag {
-  margin-top: 2px;
-  font-family: var(--family-code);
-  font-size: 6px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--text-brand);
+  font-size: 17px;
 }

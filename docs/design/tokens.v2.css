@@ -1,0 +1,52 @@
+/*
+ * 랜딩 디자인 토큰 v2 (Figma 변수 컬렉션 "Landing v2"). 아직 연결 안 됨 — app/globals.css 의 색 토큰을 이걸로 바꾼다.
+ * 화면 구조는 새 디자인(Figma "v2 · Landing")에 맞춰 컴포넌트 CSS 도 다시 쓴다. 안내: 앱 저장소 docs/design/v2-handoff.md
+ */
+:root {
+  --bg-page: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-muted: #f4f4f5;
+  --bg-ink: #18181b;
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-on-ink: #fafafa;
+  --text-on-ink-secondary: #a1a1aa;
+  --text-brand: #2b6173;
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --btn-primary-bg: #2b6173;
+  --btn-primary-hover: #214f5e;
+  --btn-primary-fg: #ffffff;
+  --brand-field: #f2f6f8;
+  --tag-bg: #e2e7ed;
+  --tag-fg: #293341;
+  --contour: #d4d4d8;
+  --contour-glow: #3a87a1;
+  --focus: #2b6173;
+
+  --family-sans: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  --family-code: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: #18181b;
+    --bg-surface: #27272a;
+    --bg-muted: #1f1f22;
+    --bg-ink: #0e0e10;
+    --text-primary: #fafafa;
+    --text-secondary: #a1a1aa;
+    --text-brand: #92c3d3;
+    --border-subtle: #3f3f46;
+    --border-strong: #52525b;
+    --btn-primary-bg: #5aa9c4;
+    --btn-primary-hover: #92c3d3;
+    --btn-primary-fg: #102a32;
+    --brand-field: #102a32;
+    --tag-bg: #293341;
+    --tag-fg: #e2e7ed;
+    --contour: #3f3f46;
+    --contour-glow: #5aa9c4;
+    --focus: #92c3d3;
+  }
+}

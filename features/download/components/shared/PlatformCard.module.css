@@ -1,47 +1,43 @@
-/* 운영체제 카드 (Figma Card/macOS · Card/Windows) */
+/* 운영체제 카드: 16px 둥근 surface 카드 + 1px 옅은 선. 추천 카드는 2px 브랜드 선 */
 .card {
   display: flex;
   flex-direction: column;
-  border: 3px solid var(--border-strong);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
   background: var(--bg-surface);
 }
+.recommended {
+  border: 2px solid var(--btn-primary-bg);
+}
 
-/* 윗줄: 도형 · 이름 · 추천 표. 이 컴퓨터의 운영체제면 sage */
+/* 윗줄: 이름 · 추천 알약 */
 .head {
   display: flex;
   align-items: center;
   gap: 12px;
-  border-bottom: 3px solid var(--border-strong);
-  background: var(--bg-page);
-  padding: 16px 20px;
+  padding: 20px 20px 0;
   color: var(--text-primary);
-}
-.recommended .head {
-  background: var(--bg-brand);
-  color: var(--text-on-color);
-}
-
-/* 도형은 글자와 같은 한 색 (sage 위에서는 두 테마 모두 잉크) */
-.head .shape * {
-  fill: var(--text-primary);
-}
-.recommended .head .shape * {
-  fill: var(--text-on-color);
 }
 
 .title {
-  font-weight: 500;
+  font-family: var(--family-sans);
+  font-weight: var(--weight-display);
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
 }
 
 .spacer {
   flex: 1;
 }
 
+/* 추천 알약 */
 .tag {
   white-space: nowrap;
-  background: var(--bg-ink);
-  padding: 4px 8px;
-  color: var(--text-on-ink);
+  border-radius: 999px;
+  background: var(--brand-field);
+  padding: 4px 12px;
+  color: var(--text-brand);
 }
 /* 좁은 화면은 짧은 표 */
 .tagLong {
@@ -52,18 +48,26 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 16px;
-  padding: 20px 20px 24px;
+  gap: 12px;
+  padding: 8px 20px 24px;
+}
+
+.meta {
+  margin-bottom: 8px;
+  color: var(--text-secondary);
 }
 
 .muted {
+  margin-top: 4px;
   color: var(--text-secondary);
 }
 
 @media (min-width: 768px) {
   .head {
-    gap: 16px;
-    padding: 24px 32px;
+    padding: 32px 32px 0;
+  }
+  .title {
+    font-size: 32px;
   }
   .tagLong {
     display: inline;
@@ -72,6 +76,6 @@
     display: none;
   }
   .body {
-    padding: 32px;
+    padding: 8px 32px 32px;
   }
 }

@@ -1,7 +1,3 @@
-import type { ShapeKind } from "@/components/common/Shape";
-
-export type { ShapeKind };
-
 // ---------- 화면 구조 (constants.ts, 언어와 무관) ----------
 
 export type FeatureId = "drag" | "menu" | "diff" | "conflict" | "rebase";
@@ -14,7 +10,6 @@ export type NavTarget = "features" | "news" | "docs";
 export interface Feature {
   id: FeatureId;
   file: string;
-  shape: ShapeKind;
   /** 문서(features/docs)의 토픽 앵커 — "자세히 보기" 가 가리킨다 */
   docs: string;
 }
@@ -22,7 +17,6 @@ export interface Feature {
 // ---------- 문구 (i18n/{ko,en}.ts) ----------
 
 export interface SectionCopy {
-  eyebrow?: string;
   title: string;
   description?: string;
 }
@@ -31,7 +25,6 @@ export interface HeroCopy {
   /** 대표 문구 (h1) */
   title: string;
   secondaryCta: string;
-  videoCaption: string;
 }
 
 export interface FeatureCopy {

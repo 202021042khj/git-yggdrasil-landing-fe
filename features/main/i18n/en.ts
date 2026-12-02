@@ -20,7 +20,6 @@ const en: HomeCopy = {
   hero: {
     title: "Manage git with ease, in Yggdrasil.",
     secondaryCta: "GitHub",
-    videoCaption: "demo.mp4 · app demo",
   },
   demoVideo: {
     label:
@@ -85,7 +84,7 @@ const en: HomeCopy = {
   newsHead: { title: "Latest news" },
   releaseNotesTitle: "Release notes",
   changeLogTitle: "Changelog",
-  seeAll: "See all →",
+  seeAll: "See all",
   noReleases: "No releases yet.",
   releaseDefault: "A new version is out",
   noChanges: "Couldn't load the changelog.",

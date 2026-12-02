@@ -49,8 +49,8 @@ const DemoVideo = ({ lang, copy, className }: DemoVideoProps) => {
         className={styles.video}
         src={mediaSrc(lang, "demo.mp4")}
         poster={mediaSrc(lang, "poster.png")}
-        width={1920}
-        height={1200}
+        width={1600}
+        height={1000}
         muted
         loop
         playsInline

@@ -16,5 +16,5 @@ const dictionaries: Record<Locale, () => Promise<DownloadDictionary>> = {
 export const getDownloadDictionary = async (locale: Locale): Promise<DownloadDictionary> => {
   const [dict, releases] = await Promise.all([dictionaries[locale](), fetchReleases(1)]);
   const latest = releases[0]?.tag;
-  return latest ? { ...dict, intro: { ...dict.intro, eyebrow: latest } } : dict;
+  return latest ? { ...dict, intro: { ...dict.intro, version: latest } } : dict;
 };

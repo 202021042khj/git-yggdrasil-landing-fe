@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-// 글꼴은 npm(@fontsource)으로 프로젝트에 넣어 쓴다. next/font/google 은 빌드 때 Google 에서 받아 오는데,
-// Noto Serif KR 일부 조각의 주소(?kit=…&skey=…)를 Turbopack 이 처리하지 못해 빌드가 가끔 깨졌다.
-// 제목 · 숫자는 Playfair 정자체, 로고 글자만 이탤릭
-import "@fontsource/playfair-display/400.css";
-import "@fontsource/playfair-display/500.css";
-import "@fontsource/playfair-display/400-italic.css";
-import "@fontsource/noto-serif-kr/400.css";
-import "@fontsource/noto-serif-kr/600.css";
-import "@fontsource/noto-serif-kr/700.css";
+// 글꼴은 npm 으로 프로젝트에 넣어 쓴다 (next/font/google 은 빌드 때 Google 에서 받아 와 빌드가 가끔 깨졌다).
+// 본문 · 제목 = Pretendard 가변 글꼴 하나 (쓰는 글자만 조각으로 받는 dynamic-subset), 코드만 JetBrains Mono
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import "../globals.css";

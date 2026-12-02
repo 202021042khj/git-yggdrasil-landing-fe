@@ -2,11 +2,17 @@
 .columns {
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
-  gap: 48px;
+  gap: 56px;
 }
 @media (min-width: 768px) {
   .columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+  }
+}
+@media (min-width: 1024px) {
+  .columns {
+    column-gap: 80px;
   }
 }
 
@@ -14,18 +20,24 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  border-bottom: 3px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-subtle);
   padding-bottom: 16px;
 }
 
+/* 단 제목 20 / Bold */
 .columnTitle {
   flex: 1;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
 }
 
 .seeAll {
   white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--text-brand);
 }
 .seeAll:hover,
@@ -55,11 +67,11 @@
   padding-block: 16px;
 }
 .row:focus-visible {
-  outline: 3px solid var(--text-brand);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
-.release:hover {
-  background: var(--bg-page);
+.release:hover .rowTitle {
+  color: var(--text-brand);
 }
 .change {
   flex-wrap: wrap;
@@ -69,16 +81,19 @@
   text-align: left;
 }
 
+/* 버전: 알약 태그 (mono) */
 .version {
   flex-shrink: 0;
-  background: var(--btn-primary-bg);
-  padding: 4px 8px;
-  color: var(--btn-primary-fg);
+  border-radius: 999px;
+  background: var(--tag-bg);
+  padding: 2px 10px;
+  font-size: 13px;
+  color: var(--tag-fg);
 }
 
 .hash {
   flex-shrink: 0;
-  color: var(--text-brand);
+  color: var(--text-secondary);
 }
 
 .rowTitle {
@@ -100,9 +115,9 @@
   color: var(--text-primary);
 }
 
-/* 펼친 커밋 본문: 점(12) + 간격(16) 만큼 들인다 */
+/* 펼친 커밋 본문 */
 .detail {
-  padding: 0 0 16px 28px;
+  padding: 0 0 16px;
   color: var(--text-secondary);
 }
 

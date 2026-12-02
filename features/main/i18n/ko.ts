@@ -20,7 +20,6 @@ const ko: HomeCopy = {
   hero: {
     title: "Yggdrasil로 git을 쉽게 관리하세요",
     secondaryCta: "GitHub",
-    videoCaption: "demo.mp4 · 앱 시연",
   },
   demoVideo: {
     label: "Yggdrasil 시연: 커밋을 release/1.0 이름표로 끌어 복사(cherry-pick)한 뒤 ⌘Z 로 되돌리고 ⌘K 로 찾기",
@@ -83,7 +82,7 @@ const ko: HomeCopy = {
   newsHead: { title: "최신 소식" },
   releaseNotesTitle: "릴리스 노트",
   changeLogTitle: "변경 기록",
-  seeAll: "전체 보기 →",
+  seeAll: "전체 보기",
   noReleases: "아직 공개된 릴리스가 없어요.",
   releaseDefault: "새 버전이 나왔어요",
   noChanges: "변경 기록을 불러오지 못했어요.",

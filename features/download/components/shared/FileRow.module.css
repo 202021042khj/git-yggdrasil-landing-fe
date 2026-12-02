@@ -1,23 +1,28 @@
-/* 다운로드 파일 한 줄 (Figma Download/FileRow: 데스크톱 Layout=Row, 모바일 Layout=Stack) */
+/* 다운로드 파일 한 줄: 12px 둥근 판. 추천 파일은 브랜드 들판, 나머지는 회색 판 */
 .row {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  border: 3px solid var(--border-strong);
-  background: var(--bg-page);
+  border-radius: 12px;
+  background: var(--bg-muted);
   padding: 16px;
+}
+.recommended {
+  background: var(--brand-field);
 }
 
 .info {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   min-width: 0;
 }
 
 .name {
-  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 700;
   color: var(--text-primary);
 }
 
@@ -26,9 +31,9 @@
   color: var(--text-secondary);
 }
 
-/* 모바일은 버튼이 줄 전체 폭이라 글자와 화살을 양끝으로 */
+/* 모바일은 버튼이 줄 전체 폭 */
 .button {
-  justify-content: space-between;
+  width: 100%;
 }
 
 @media (min-width: 768px) {
@@ -36,9 +41,9 @@
     flex-direction: row;
     align-items: center;
     gap: 24px;
-    padding-left: 24px;
+    padding: 16px 16px 16px 24px;
   }
   .button {
-    justify-content: flex-start;
+    width: auto;
   }
 }

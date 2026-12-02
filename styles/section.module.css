@@ -17,12 +17,12 @@
   }
 }
 
-/* 위 3px 선 (섹션 사이마다, 모두 같은 진한 선). 잉크 띠 위는 종이색 — 잉크 바탕끼리 붙어도 선이 보이도록 */
+/* 위 1px 옅은 선 (섹션 사이). 잉크 띠 위는 띠 안쪽 회색 */
 .divided {
-  border-top: 3px solid var(--border-strong);
+  border-top: 1px solid var(--border-subtle);
 }
 .divided.ink {
-  border-top-color: var(--text-on-ink);
+  border-top-color: var(--bg-ink);
 }
 
 .page {
@@ -31,7 +31,7 @@
 .surface {
   background: var(--bg-surface);
 }
-/* 옅은 세이지 들판 (브랜드 색이 넓게 깔리는 곳. 한 화면에 하나만) */
+/* 옅은 페트롤 들판 (브랜드 색이 넓게 깔리는 곳. 한 화면에 하나만) */
 .brand {
   background: var(--brand-field);
 }

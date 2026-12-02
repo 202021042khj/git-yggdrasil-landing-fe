@@ -1,122 +1,103 @@
 /* Tailwind 는 기본 CSS 초기화(preflight)만 쓴다 — 화면 스타일은 모두 컴포넌트의 *.module.css 와 아래 토큰 */
 @import "tailwindcss";
 
+/*
+ * 디자인 v2 색 토큰 (Figma 변수 컬렉션 "Landing v2" · Light). 이름이 곧 CSS 변수.
+ * 중립 회색 바탕 + 페트롤(primary 600) 한 가지 브랜드 색. 예전 세이지 · 클레이 · 베이지 원색은 없앴다.
+ */
 :root {
-  /* Yggdrasil primitives (Figma "Foundations" · Primitives) */
-  --ygg-green-300: #a2c9ab;
-  --ygg-green-700: #3e6649;
-  --ygg-beige-50: #fbf7f1;
-  --ygg-beige-300: #d8af80;
-  --ygg-beige-700: #8a5f38;
-  --ygg-grey-200: #dcdad5;
-  --ygg-grey-600: #625f58;
-  --ygg-grey-900: #1c1b19;
-
-  /* Yggdrasil semantic tokens (Figma Color · Light). 순백 대신 종이색, 바탕은 한 단계 진한 베이지 (2026-11-21 눈부심 조정) */
-  --bg-page: #f3ede3;
-  --bg-surface: #faf6ef;
-  --bg-ink: #22201d;
-  --bg-brand: var(--ygg-green-300);
-  --bg-accent: var(--ygg-beige-300);
-  --text-primary: var(--ygg-grey-900);
-  --text-secondary: #5b574f;
-  --text-brand: var(--ygg-green-700);
-  --text-accent: var(--ygg-beige-700);
-  --text-on-ink: var(--ygg-beige-50);
-  --border-strong: var(--ygg-grey-900);
-  --border-subtle: var(--ygg-grey-200);
-  /*
-   * 세이지(브랜드)의 역할 (2026-11-21): 주 버튼 · 링크 · 포커스 = 짙은 초록 "신호", 섹션 하나의 바탕 = 옅은 세이지 "들판".
-   * 클레이는 작은 표시(도형 · 태그)에만 쓴다 — 종이 + 세리프 + 클레이 조합이 기계적인 기본값으로 보이지 않게 초록을 주인공으로.
-   */
-  --brand-field: #e4efe5;
-  --btn-primary-bg: var(--ygg-green-700);
-  --btn-primary-fg: var(--ygg-beige-50);
-  --btn-primary-hover: #2d4a36;
-
-  /* 잉크 버튼: 라이트에선 잉크, 다크에선 종이색으로 뒤집힌다 */
-  --btn-ink-bg: var(--ygg-grey-900);
-  --btn-ink-fg: var(--ygg-beige-50);
-  /* 브랜드·클레이 배경 위 글자는 두 테마 모두 잉크 */
-  --text-on-color: var(--ygg-grey-900);
-  /* 잉크 띠 위의 브랜드 숫자 (Figma 는 text-brand 그대로) */
-  --text-brand-on-ink: #6f9f7b;
-
-  --background: var(--bg-page);
-  --foreground: var(--text-primary);
+  --bg-page: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-muted: #f4f4f5;
+  --bg-ink: #18181b;
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-on-ink: #fafafa;
+  --text-on-ink-secondary: #a1a1aa;
+  --text-brand: #2b6173;
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --btn-primary-bg: #2b6173;
+  --btn-primary-hover: #214f5e;
+  --btn-primary-fg: #ffffff;
+  /* 브랜드 색이 넓게 깔리는 섹션 바탕 (한 화면에 하나만) */
+  --brand-field: #f2f6f8;
+  /* 작은 표시(태그 · 배지) */
+  --tag-bg: #e2e7ed;
+  --tag-fg: #293341;
+  /* 히어로 등고선: 기본 선 · 스포트라이트에 비치는 선 */
+  --contour: #d4d4d8;
+  --contour-glow: #3a87a1;
+  --focus: #2b6173;
 
   /*
    * 컴포넌트 CSS(*.module.css)가 쓰는 디자인 토큰.
    * 글자 스타일 = 크기 · 줄 간격(-line) · 자간(-tracking) (Figma Display / Heading / Body / Label / Code)
    * 화면 폭 기준: 768px(태블릿 · md) · 1024px(데스크톱 · lg) — 미디어 쿼리에는 변수를 못 써서 숫자로 쓴다
    */
-  /* 글꼴 이름 (@fontsource 가 app/[lang]/layout.tsx 에서 @font-face 를 넣는다) */
-  --font-playfair: "Playfair Display";
-  --font-noto-serif-kr: "Noto Serif KR";
-  --font-jetbrains-mono: "JetBrains Mono";
-  --family-display: var(--font-playfair), var(--font-noto-serif-kr), serif;
-  --family-serif: var(--font-noto-serif-kr), serif;
-  --family-code: var(--font-jetbrains-mono), ui-monospace, monospace;
+  /* 글꼴: Pretendard 하나 (제목 Black/ExtraBold + 자간 -3%, 본문 Regular). 코드만 JetBrains Mono. @font-face 는 app/[lang]/layout.tsx 에서 */
+  --family-sans: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  --family-code: "JetBrains Mono", ui-monospace, monospace;
+  --weight-display: 900;
+  --weight-heading: 800;
 
   --type-display-xl: 112px;
   --type-display-xl-line: 0.96;
-  --type-display-xl-tracking: -0.02em;
+  --type-display-xl-tracking: -0.03em;
   --type-display-l: 72px;
-  --type-display-l-line: 1;
-  --type-display-l-tracking: -0.015em;
+  --type-display-l-line: 1.05;
+  --type-display-l-tracking: -0.03em;
   --type-display-m: 44px;
   --type-display-m-line: 1.1;
-  --type-display-m-tracking: -0.01em;
+  --type-display-m-tracking: -0.03em;
   --type-hero: 56px;
-  --type-hero-line: 1.25;
-  --type-hero-tracking: -0.01em;
+  --type-hero-line: 1.2;
+  --type-hero-tracking: -0.03em;
   --type-hero-sm: 30px;
   --type-hero-sm-line: 1.3;
-  --type-hero-sm-tracking: -0.01em;
+  --type-hero-sm-tracking: -0.03em;
   --type-heading-l: 40px;
   --type-heading-l-line: 1.3;
-  --type-heading-l-tracking: -0.01em;
+  --type-heading-l-tracking: -0.03em;
   --type-heading-m: 24px;
   --type-heading-m-line: 1.4;
-  --type-heading-m-tracking: -0.005em;
+  --type-heading-m-tracking: -0.02em;
   --type-body-l: 18px;
   --type-body-l-line: 1.7;
   --type-body-m: 15px;
   --type-body-m-line: 1.7;
-  --type-label-m: 12px;
+  /* 작은 라벨: 대문자 · 넓은 자간 없이 문장형 */
+  --type-label-m: 13px;
   --type-label-m-line: 1.4;
-  --type-label-m-tracking: 0.12em;
+  --type-label-m-tracking: 0;
   --type-code-m: 14px;
   --type-code-m-line: 1.6;
 
   /* 본문 최대 폭 */
   --content-max: 1280px;
-
 }
 
+/* Figma "Landing v2" · Dark */
 @media (prefers-color-scheme: dark) {
   :root {
-    /* Yggdrasil semantic tokens (Figma Color · Dark). 검정 대신 숯색, 바탕을 한 단계 밝게 (2026-11-21 답답함 조정) */
-    --bg-page: #24221f;
-    --bg-surface: #2d2b27;
-    --bg-ink: #191816;
-    --text-primary: #ece6da;
-    --text-secondary: #bab3a7;
-    --text-brand: #8fbf9b;
-    --text-accent: #d8af80;
-    --text-brand-on-ink: #8fbf9b;
-    --border-strong: #e9e3d8;
-    --border-subtle: #3a3834;
-    --btn-ink-bg: #ece6da;
-    --btn-ink-fg: #24221f;
-    --brand-field: #223127;
-    --btn-primary-bg: #8fbf9b;
-    --btn-primary-fg: var(--ygg-grey-900);
-    --btn-primary-hover: var(--ygg-green-300);
-
-    /* mid-gray instead of near-black, for a softer dark surface */
-    --background: var(--bg-page);
-    --foreground: var(--text-primary);
+    --bg-page: #18181b;
+    --bg-surface: #27272a;
+    --bg-muted: #1f1f22;
+    --bg-ink: #0e0e10;
+    --text-primary: #fafafa;
+    --text-secondary: #a1a1aa;
+    --text-brand: #92c3d3;
+    --border-subtle: #3f3f46;
+    --border-strong: #52525b;
+    --btn-primary-bg: #5aa9c4;
+    --btn-primary-hover: #92c3d3;
+    --btn-primary-fg: #102a32;
+    --brand-field: #102a32;
+    --tag-bg: #293341;
+    --tag-fg: #e2e7ed;
+    --contour: #3f3f46;
+    --contour-glow: #5aa9c4;
+    --focus: #92c3d3;
   }
 }
 
@@ -133,9 +114,9 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100%;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--family-serif);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--family-sans);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -153,8 +134,8 @@ body {
   --motion-press: 120ms;
   --motion-enter: 200ms;
   --motion-exit: 150ms;
-  /* 데스크톱 상단바 높이(고정 무대가 붙는 자리). 3px 선 포함 */
-  --header-h: 95px;
+  /* 데스크톱 상단바 높이(고정 무대가 붙는 자리). 1px 선 포함 */
+  --header-h: 73px;
 }
 
 /* 누르면 줄어드는 효과(참조 pressedStyle): 버튼 0.97 · 카드 0.98, 120ms ease-out. 움직임 줄이기면 없음 */
@@ -171,6 +152,12 @@ body {
   .press:active {
     transform: none;
   }
+}
+
+/* 키보드 포커스 고리: 2px --focus (컴포넌트에서 따로 정하지 않으면 이것) */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 /* 화면에는 안 보이고 화면 낭독기만 읽는 글자 */
@@ -194,13 +181,6 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background-color: #e5e7eb;
+  background-color: var(--border-strong);
   border-radius: 3px;
-}
-
-/* 연필 나무 (public/media/pencil-tree.svg · 홈 히어로): 그림의 투명도를 가면으로 쓰고 글자 색으로 칠해 다크 모드에서도 보이게 */
-.pencil-tree {
-  aspect-ratio: 880 / 560;
-  background-color: var(--text-primary);
-  mask: url("/media/pencil-tree.svg") center / contain no-repeat;
 }

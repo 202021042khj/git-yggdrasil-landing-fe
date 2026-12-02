@@ -8,7 +8,7 @@ const en: DownloadDictionary = {
     description:
       "Get the Yggdrasil for Git installer for macOS, Windows, or Linux, and learn how to open an unsigned app for the first time.",
   },
-  intro: { eyebrow: `v${APP_VERSION}`, title: "Free download" },
+  intro: { version: `v${APP_VERSION}`, title: "Free download" },
   detect: {
     pending: "Finding the right file for this computer…",
     "mac-arm64": "This computer: macOS · Apple Silicon",
@@ -50,7 +50,6 @@ const en: DownloadDictionary = {
     {
       id: "mac",
       title: "macOS — 15 Sequoia or later",
-      shape: "circle",
       steps: [
         {
           title: "Move it to Applications",
@@ -77,7 +76,6 @@ const en: DownloadDictionary = {
     {
       id: "windows",
       title: "Windows 10 · 11",
-      shape: "square",
       steps: [
         {
           title: "Run the installer",

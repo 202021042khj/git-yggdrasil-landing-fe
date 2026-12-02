@@ -2,7 +2,6 @@ import SectionHead from "@/components/common/SectionHead";
 import type { HomeDictionary } from "../../types";
 import { cn } from "@/lib/utils";
 import section from "@/styles/section.module.css";
-import text from "@/styles/text.module.css";
 import styles from "./ChecklistSection.module.css";
 
 interface ChecklistSectionProps {
@@ -13,7 +12,7 @@ interface ChecklistSectionProps {
 const ChecklistSection = ({ t, idPrefix = "" }: ChecklistSectionProps) => (
   <section
     aria-labelledby={`${idPrefix}checklist-title`}
-    className={cn(section.section, section.divided, section.brand)}
+    className={cn(section.section, section.divided, section.surface)}
   >
     <div className={section.inner}>
       <SectionHead
@@ -26,15 +25,15 @@ const ChecklistSection = ({ t, idPrefix = "" }: ChecklistSectionProps) => (
             key={item.title}
             className={styles.item}
           >
-            <div className={styles.head}>
-              <span aria-hidden="true" className={styles.mark} />
-              <h3 className={cn(text.headingM, styles.title)}>
-                {item.title}
-              </h3>
+            {/* 둥근 확인 표시: 브랜드 들판 원 + 브랜드 체크 */}
+            <svg aria-hidden="true" viewBox="0 0 32 32" className={styles.check}>
+              <circle cx="16" cy="16" r="16" className={styles.checkBg} />
+              <path d="M10 16.5l4 4 8-9" className={styles.checkMark} />
+            </svg>
+            <div className={styles.copy}>
+              <h3 className={styles.title}>{item.title}</h3>
+              <p className={styles.description}>{item.description}</p>
             </div>
-            <p className={cn(text.bodyM, styles.description)}>
-              {item.description}
-            </p>
           </li>
         ))}
       </ul>

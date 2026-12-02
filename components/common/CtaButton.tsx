@@ -5,7 +5,9 @@ import styles from "./CtaButton.module.css";
 
 interface CtaButtonProps {
   children: ReactNode;
-  variant?: "primary" | "secondary" | "brand" | "paper";
+  variant?: "primary" | "secondary" | "brand" | "outlineInk";
+  /** 작은 버튼 (상단바) */
+  size?: "md" | "sm";
   className?: string;
   /** 가는 곳. 사이트 안 "/..." 는 next/link, 밖 주소(https://…)는 새 탭으로 연다 */
   href: string;
@@ -17,18 +19,10 @@ interface CtaButtonProps {
 }
 
 
-
-/** 랜딩 CTA. 모서리 0, 3px 잉크 선, 오른쪽 삼각형 화살 */
-const CtaButton = ({ children, variant = "primary", className, href, newTab = true, ariaLabel, onClick }: CtaButtonProps) => {
-  const classes = cn(styles.button, styles[variant], "press", className);
-  const content = (
-    <>
-      {children}
-      <svg aria-hidden="true" viewBox="0 0 11 12" className={styles.arrow}>
-        <path d="M0 0 L11 6 L0 12 Z" />
-      </svg>
-    </>
-  );
+/** 랜딩 CTA. 알약 모양 (v2) */
+const CtaButton = ({ children, variant = "primary", size = "md", className, href, newTab = true, ariaLabel, onClick }: CtaButtonProps) => {
+  const classes = cn(styles.button, styles[variant], size === "sm" && styles.sm, "press", className);
+  const content = children;
 
   // 사이트 안 이동은 next/link (미리 불러오기 · 클라이언트 이동)
   if (href?.startsWith("/")) {

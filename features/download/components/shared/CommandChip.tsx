@@ -13,17 +13,15 @@ interface CommandChipProps {
   comment?: string;
   /** "$" (셸) 또는 ">" (PowerShell) */
   prompt?: string;
-  /** ink: 종이 바탕 위 잉크 상자, line: 잉크 띠 위 선 상자 */
-  tone?: "ink" | "line";
 }
 
 /** 터미널 명령 한 줄 + 복사 버튼. 프롬프트 · 주석은 복사하지 않는다 */
-const CommandChip = ({ command, copyLabel, comment, prompt = "$", tone = "ink" }: CommandChipProps) => {
+const CommandChip = ({ command, copyLabel, comment, prompt = "$" }: CommandChipProps) => {
   const { isCopied, copy } = useCopyClipboard();
 
   return (
     <div
-      className={cn(text.code, styles.chip, styles[tone])}
+      className={cn(text.code, styles.chip)}
     >
       <code className={styles.command}>
         <span aria-hidden="true" className={styles.dim}>

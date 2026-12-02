@@ -4,8 +4,6 @@ import styles from "./SectionHead.module.css";
 
 interface SectionHeadProps {
   title: string;
-  /** 제목 위 작은 라벨 (선택) */
-  eyebrow?: string;
   description?: string;
   /** 잉크 띠 위에 놓일 때 */
   onInk?: boolean;
@@ -15,9 +13,8 @@ interface SectionHeadProps {
 }
 
 /** 섹션 제목 (히어로 제목과 같은 크기 · 글꼴 규칙, styles/text.module.css .title) */
-const SectionHead = ({ title, eyebrow, description, onInk, headingId, as: Heading = "h2" }: SectionHeadProps) => (
+const SectionHead = ({ title, description, onInk, headingId, as: Heading = "h2" }: SectionHeadProps) => (
   <div className={cn(styles.head, onInk && styles.onInk)}>
-    {eyebrow && <p className={cn(text.label, styles.eyebrow)}>{eyebrow}</p>}
     <Heading id={headingId} className={text.title}>
       {title}
     </Heading>
